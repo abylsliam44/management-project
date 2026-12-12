@@ -119,7 +119,7 @@ export function createSeedDatabase(now = Date.now()): Database {
   }
 
   const notifications: NotificationRecord[] = [
-    { id: 'n1', userId: 'u1', type: 'info', title: 'Welcome to TaskFlow', message: 'Your workspace is ready. Explore projects and analytics.', createdAt: new Date(now - 2 * DAY).toISOString(), read: true },
+    { id: 'n1', userId: 'u1', type: 'info', title: 'Welcome', message: 'Your workspace is ready. Explore projects and analytics.', createdAt: new Date(now - 2 * DAY).toISOString(), read: true },
     { id: 'n2', userId: 'u1', type: 'warning', title: 'Deadline passed', message: '"DevOps Automation" is past its due date.', createdAt: new Date(now - DAY).toISOString(), read: false },
     { id: 'n3', userId: 'u1', type: 'success', title: 'Review approved', message: 'Madina approved your design review.', createdAt: new Date(now - 3 * 60 * 60 * 1000).toISOString(), read: false },
   ];

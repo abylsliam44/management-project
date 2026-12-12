@@ -7,7 +7,7 @@ export function AuthLayout() {
     <div className="auth-layout">
       <div className="auth-card">
         <div className="brand brand--center">
-          <span className="brand__logo">✓</span> TaskFlow
+          <span className="brand__logo">✓</span> Project Management
         </div>
         <p className="muted center">Project management &amp; analytics workspace</p>
         <Outlet />

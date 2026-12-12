@@ -33,7 +33,7 @@ export function createServices(overrides: { http?: HttpClient; storage?: Storage
     if (env.apiMode === 'rest') {
       http = createHttpClient(fetchTransport(env.apiUrl));
     } else {
-      const server = createMockServer({ persistKey: 'taskflow:mock-db' });
+      const server = createMockServer({ persistKey: 'app:mock-db' });
       http = createHttpClient(mockTransport(server));
       network = {
         supported: true,

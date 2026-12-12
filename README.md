@@ -1,9 +1,9 @@
-# TaskFlow — Modular Frontend Architecture
+# Modular Frontend Architecture
 
 **Assignment 1 · Design and Implementation of a Modular Frontend Application Architecture**
 Astana IT University · Advanced Frontend Development
 
-TaskFlow is a single-page application for **project management and analytics**. It is built with **React 18, TypeScript, Redux Toolkit and React Router**. The point of the project is its architecture: independent feature modules, Container/Presenter components, dependency injection and predictable asynchronous state management.
+This is a single-page application for **project management and analytics**. It is built with **React 18, TypeScript, Redux Toolkit and React Router**. The point of the project is its architecture: independent feature modules, Container/Presenter components, dependency injection and predictable asynchronous state management.
 
 ![Architecture](docs/architecture.png)
 

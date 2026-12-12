@@ -20,7 +20,7 @@ export function AppLayout() {
     <div className="shell">
       <aside className="sidebar">
         <div className="brand">
-          <span className="brand__logo">✓</span> TaskFlow
+          <span className="brand__logo">✓</span> Project Management
         </div>
         <nav className="nav">
           {NAV.map((n) => (

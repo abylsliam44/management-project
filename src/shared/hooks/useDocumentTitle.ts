@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 export function useDocumentTitle(title: string) {
   useEffect(() => {
     const prev = document.title;
-    document.title = `${title} · TaskFlow`;
+    document.title = `${title} · Project Management`;
     return () => {
       document.title = prev;
     };

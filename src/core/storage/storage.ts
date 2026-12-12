@@ -5,7 +5,7 @@ export interface StorageService {
   remove(key: string): void;
 }
 
-const PREFIX = 'taskflow:';
+const PREFIX = 'app:';
 
 export function createLocalStorage(): StorageService {
   return {

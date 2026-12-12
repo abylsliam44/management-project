@@ -1,13 +1,13 @@
 ---
 title: "Design and Implementation of a Modular Frontend Application Architecture"
-subtitle: "Assignment 1 — Technical Report · TaskFlow (React + Redux Toolkit)"
+subtitle: "Assignment 1 — Technical Report (React + Redux Toolkit)"
 author: "Student: ____________________ · Group: ________ · Astana IT University"
 date: "December 2026"
 ---
 
 # 1. Introduction
 
-This report describes the design and implementation of **TaskFlow**, a single-page application (SPA) for project management and analytics. The goal of the assignment was to build a frontend that is modular, scalable and maintainable: functional modules can be developed independently, there are few unnecessary dependencies between components, and responsibilities are clearly separated.
+This report describes the design and implementation of a single-page application (SPA) for project management and analytics. The goal of the assignment was to build a frontend that is modular, scalable and maintainable: functional modules can be developed independently, there are few unnecessary dependencies between components, and responsibilities are clearly separated.
 
 The application is built with **React 18, TypeScript (strict mode), Redux Toolkit 2 and React Router 6**. It contains five functional modules: authentication and profile, dashboard and analytics, projects and tasks (Kanban), notifications, and settings. All modules talk to a REST API through a single injected HTTP abstraction. By default this is an in-browser mock server that simulates latency, authentication and failures. The source code has about 3,100 lines of TypeScript in 97 files. It comes with 15 automated tests and an automatic check of the architecture rules.
 
@@ -198,4 +198,4 @@ Other quality measures are TypeScript `strict` mode, route-level code splitting 
 
 # 8. Conclusion
 
-TaskFlow implements five isolated feature modules with explicit public APIs, separates UI, business logic and data access in each, injects its dependencies, and handles every request through one predictable async state model. Cross-module communication is centralised in a mediator layer, and the architecture rules are enforced automatically. The main scalability risks have been identified, each with a clear migration path in the same ecosystem.
+The application implements five isolated feature modules with explicit public APIs, separates UI, business logic and data access in each, injects its dependencies, and handles every request through one predictable async state model. Cross-module communication is centralised in a mediator layer, and the architecture rules are enforced automatically. The main scalability risks have been identified, each with a clear migration path in the same ecosystem.
