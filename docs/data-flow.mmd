@@ -1,0 +1,28 @@
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant TB as TaskBoard (ui)
+  participant H as useProjectBoard (hook)
+  participant PS as projectsSlice (model)
+  participant API as projectsApi → HttpClient
+  participant L as app/listeners
+  participant NS as notificationsSlice
+  participant DS as dashboardSlice
+
+  U->>TB: drags task to "Done"
+  TB->>H: onMove(task, 'done')
+  H->>PS: dispatch(updateTaskStatus)
+  PS-->>TB: pending → task moved optimistically
+  PS->>API: PATCH /tasks/:id {status:'done'}
+  alt success
+    API-->>PS: 200 Task
+    PS-->>TB: fulfilled → server version stored
+    L->>L: updateTaskStatus.fulfilled matched
+    L->>NS: notificationPushed("Task completed") (if Settings allow)
+    L->>DS: dashboardInvalidated() → stale = true
+    Note over DS: Dashboard re-fetches analytics next time it is shown
+  else failure (e.g. 503)
+    API-->>PS: ApiError
+    PS-->>TB: rejected → rollback to previous status
+    L->>NS: notificationPushed("Change reverted", warning)
+  end
